@@ -50,37 +50,45 @@ PHP变量可以分为简单类型(int、string、bool)、集合类型(array reso
 
 ![zval](http://olvkl7ipg.bkt.clouddn.com/zval.jpg)
 
-Zval主要由三部分组成：
+#####Zval主要由三部分组成：
 
 * type：指定了变量所述的类型
 
+```
 整数（long）、浮点数（double）、字符串（是由由指向实际数据的指针和长度结构体组成）、数组等。
+```
 
 * refcount：用来实现引用计数
 
-在进行赋值操作时，zend将变量指向相同的zval同时ref_count++，在unset操作时，对应的ref_count-1。只有    ref_count减为0时才会真正执行销毁操作。
+```
+在进行赋值操作时，zend将变量指向相同的zval同时ref_count++，在unset操作时，
+对应的ref_count-1。只有ref_count减为0时才会真正执行销毁操作。
+```
 
 * is_ref：用来实现引用计数
 
+```
 如果是引用赋值，则zend会修改is_ref为1。
+```
+
 
 * value：核心部分，存储了变量的实际数据。
 
+```
 类型为：Zvalue_value类型，Zvalue_value是union,由此实现了弱类型。
+```
+
+#####写时拷贝
 
 当PHP试图写入一个变量时，Zend若发现该变量指向的zval被多个变量共享，则为其复制一份ref_count为1的zval，并递减原zval的refcount，这个过程称为“zval分离”。可见，只有在有写操作发生时zend才进行拷贝操作，因此也叫copy-on-write(写时拷贝)。
 
-PHP中的局部变量和全局变量是如何实现的？
+#####PHP中的局部变量和全局变量是如何实现的？
 
-```
-对于一个请求，任意时刻PHP都可以看到两个符号表(symbol_table和active_symbol_table)，其中前者用来维护全局变量。
-后者是一个指针，指向当前活动的变量符号表，当程序进入到某个函数中时，zend就会为它分配一个符号表x同时将
-active_symbol_table指向a。通过这样的方式实现全局、局部变量的区分。
+对于一个请求，任意时刻PHP都可以看到两个符号表(symbol_table和active_symbol_table)，其中前者用来维护全局变量。后者是一个指针，指向当前活动的变量符号表，当程序进入到某个函数中时，zend就会为它分配一个符号表x同时将active_symbol_table指向a。通过这样的方式实现全局、局部变量的区分。
 
-获取变量值：PHP的符号表是通过hash_table实现的，对于每个变量都分配唯一标识，
-获取的时候根据标识从表中找到相应zval返回。
+获取变量值：PHP的符号表是通过hash_table实现的，对于每个变量都分配唯一标识，获取的时候根据标识从表中找到相应zval返回。
 
-```
+
 
 
 
