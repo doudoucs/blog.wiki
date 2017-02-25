@@ -21,8 +21,24 @@
 
 ###3. 处理冲突的方法
 
-####1). 直接寻址法：
-&nbsp;&nbsp;&nbsp;&nbsp;
+####1). 开放寻址法 - 线性探测再散列：
+&nbsp;&nbsp;&nbsp;&nbsp;当哈希的地址index出现冲突的时候，index=(index+di)%m ,di=1,2,3,4...m-1。即，递增1位寻找不冲突的地址。
+
+####2). 开放寻址法 - 二次探测再散列：
+&nbsp;&nbsp;&nbsp;&nbsp;当哈希的地址index出现冲突的时候，index=(index+di)%m ,di = 1^2, (-1)^2, 2^2,(-2)^2, (3)^2, …, ±(k)^2,(k<=m/2)。
+
+####3). 开放寻址法 - 伪随机数序列：
+&nbsp;&nbsp;&nbsp;&nbsp;当哈希的地址index出现冲突的时候，index=(index+di)%m ,di=伪随机数序列。
+
+####4). 再哈希法：
+&nbsp;&nbsp;&nbsp;&nbsp;这种方法是同时构造多个不同的哈希函数,当第一个哈希函数得出的地址冲突时，再计算第二个哈希函数的地址...。
+
+####5). 链地址法：
+&nbsp;&nbsp;&nbsp;&nbsp;每个节点是个链表，冲突后往链表增加节点。
+
+![](http://olvkl7ipg.bkt.clouddn.com/image001.gif)
+
+
 
 
 
