@@ -1,4 +1,5 @@
-###一、安装
+### 一、安装
+
 1、brew install elasticsearch@2.4
 
 2、进入安装目录/usr/local/Cellar/elasticsearch@2.4/2.4.4_1
@@ -10,7 +11,8 @@ curl 'http://localhost:9200/?pretty'
 
 
 
-###二、概念
+### 二、概念
+
 字段 | 解释| DB对应的解释
 --------- | -------------| -------------
 Indices | 索引| Databases
@@ -19,7 +21,7 @@ Documents | 文档| Rows
 Fields | 字段| Columns
 
 
-###二、创建员工文档
+### 三、创建员工文档
 
 **索引为：megacorp**
 **类型为：employee**
